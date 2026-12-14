@@ -1,0 +1,59 @@
+project_id = "pffdktbbpvpfolanpkqc"
+
+# ---------------------------------------------------------------------------
+# Local development stack only (`npx supabase start`). These ports avoid the
+# default 543xx range so the stack can run next to other local projects.
+# They have no effect on the hosted project.
+# ---------------------------------------------------------------------------
+[api]
+port = 58321
+
+[db]
+port = 58322
+shadow_port = 58320
+
+[db.pooler]
+port = 58329
+
+[studio]
+port = 58323
+
+[local_smtp]
+port = 58324
+
+[analytics]
+port = 58327
+
+[auth]
+site_url = "http://localhost:8080"
+additional_redirect_urls = ["http://localhost:8080", "http://127.0.0.1:8080"]
+
+[auth.email]
+enable_confirmations = false
+
+# All functions verify the caller's JWT themselves (supabase.auth.getClaims) and
+# reject anonymous requests, so the gateway-level check is turned off to support
+# the asymmetric JWT signing keys used by Supabase Auth.
+[functions.legal-advisor]
+verify_jwt = false
+
+[functions.documents]
+verify_jwt = false
+
+[functions.ocr-image]
+verify_jwt = false
+
+[functions.stt-transcribe]
+verify_jwt = false
+
+[functions.translate-text]
+verify_jwt = false
+
+[functions.auto-title]
+verify_jwt = false
+
+[functions.compare-cases]
+verify_jwt = false
+
+[functions.regulations-list]
+verify_jwt = false

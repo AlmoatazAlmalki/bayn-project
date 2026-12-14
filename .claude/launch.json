@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bayn-local",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--mode", "localstack", "--port", "8080", "--strictPort"],
+      "port": 8080
+    }
+  ]
+}
