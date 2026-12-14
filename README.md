@@ -77,6 +77,26 @@ QUOTA_SCALE=3
 3. انشر الدوال، ثم اختبر بمزود حقيقي: سؤال مع متابعة، رفع PDF ممسوح، إدخال صوتي عربي، قفل وفتح.
 4. استورد النصوص النظامية الرسمية (انظر `knowledge/README.md`).
 
+### النشر على Vercel
+
+`vercel.json` جاهز: إطار Vite، وتوجيه كل المسارات إلى `index.html`، وترويسات أمان. الواجهة على Vercel تحتاج مشروع Supabase مرحَّلاً.
+
+**متغيرات البناء في Vercel** (تتقدّم على ملف `.env` الموجود في المستودع):
+
+| المتغير | القيمة |
+|---|---|
+| `VITE_SUPABASE_URL` | رابط مشروع Supabase المرحَّل |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | المفتاح العام (anon/publishable) لذلك المشروع |
+| `VITE_SUPABASE_PROJECT_ID` | معرّف المشروع |
+| `VITE_LOVABLE_OAUTH` | `false`: يخفي الدخول بـ Google لأنه يمر عبر خدمة Lovable ولا يعمل خارج استضافتها |
+
+**في مشروع Supabase:**
+
+1. طبّق الترحيلات بالترتيب وانشر الدوال الثماني.
+2. أسرار الدوال: `AI_API_KEY` مع `AI_BASE_URL` و`AI_CHAT_MODEL` (مفتاح Lovable لا يعمل خارج Lovable)، و`ELEVENLABS_API_KEY` للصوت (اختياري)، و`ALLOWED_ORIGINS` بنطاق Vercel.
+3. Authentication ← URL Configuration: اجعل Site URL نطاق Vercel وأضفه إلى Redirect URLs.
+4. Authentication ← Email: خادم البريد المدمج في Supabase لا يرسل رسائل التفعيل إلا لأعضاء فريق المشروع؛ اضبط SMTP خاصاً للمستخدمين الحقيقيين.
+
 ## الصيانة
 
 - `legacy/`: الشيفرة المتقاعدة ولقطة المشروع قبل التعديلات (`baseline-2026-12-14.zip`)، خارج البناء والفحص.

@@ -7,6 +7,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, LogIn, UserPlus, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+
+// Google sign-in goes through Lovable's OAuth broker, which exists only on Lovable hosting.
+// Set VITE_LOVABLE_OAUTH=false on other hosts (Vercel, local stack) to hide it.
+const GOOGLE_VIA_LOVABLE = import.meta.env.VITE_LOVABLE_OAUTH !== "false";
 import { toast } from "sonner";
 
 interface Props {
@@ -80,24 +84,28 @@ export function AuthDialog({ open, onOpenChange }: Props) {
           </DialogDescription>
         </DialogHeader>
 
-        <Button
-          onClick={google}
-          disabled={busy}
-          variant="outline"
-          className="w-full gap-2 font-bold"
-        >
-          <GoogleIcon />
-          المتابعة بحساب Google
-        </Button>
+        {GOOGLE_VIA_LOVABLE && (
+          <>
+            <Button
+              onClick={google}
+              disabled={busy}
+              variant="outline"
+              className="w-full gap-2 font-bold"
+            >
+              <GoogleIcon />
+              المتابعة بحساب Google
+            </Button>
 
-        <div className="relative my-1">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border" />
-          </div>
-          <div className="relative flex justify-center text-[10px] uppercase">
-            <span className="bg-card px-2 text-muted-foreground">أو بالبريد</span>
-          </div>
-        </div>
+            <div className="relative my-1">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-[10px] uppercase">
+                <span className="bg-card px-2 text-muted-foreground">أو بالبريد</span>
+              </div>
+            </div>
+          </>
+        )}
 
         <Tabs defaultValue="signin" className="w-full">
           <TabsList className="grid grid-cols-2 w-full">
