@@ -33,3 +33,6 @@ supabase/.temp
 
 # local test accounts (generated)
 scripts/dev/*.local.json
+
+.vercel
+.env*

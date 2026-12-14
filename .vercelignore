@@ -1,0 +1,11 @@
+# Never upload local-only files when deploying with the Vercel CLI (it ignores .gitignore)
+*.local
+.env.local
+.env.*.local
+scripts/dev/*.local.json
+supabase/functions/.env.local
+supabase/.temp
+legacy/baseline-*.zip
+node_modules
+dist
+.claude
